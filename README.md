@@ -2,45 +2,57 @@
   <img src="editing/assets/FIRM_reward.png" alt="Trust Your Critic hero card" width="50%">
 </p>
 
+
 <p align="center">
-  <a href="https://arxiv.org/abs/2603.12247"><img src="https://img.shields.io/badge/Paper-Arxiv-B31B1B?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Paper Arxiv"></a>
-  <a href="https://firm-reward.github.io/"><img src="https://img.shields.io/badge/Project-Page-1F6FEB?style=for-the-badge&logo=bookstack&logoColor=white" alt="Chinese Reproduction Notes"></a>
-  <a href="https://huggingface.co/collections/VisionXLab/firm-reward"><img src="https://img.shields.io/badge/Model-huggingface-FF9D00?style=for-the-badge&logo=huggingface&logoColor=white" alt="Acknowledgments"></a>
-<a href="https://huggingface.co/collections/VisionXLab/firm-reward">
-  <img src="https://img.shields.io/badge/Dataset-huggingface-FF9D00?style=for-the-badge&logo=huggingface&logoColor=white" alt="Acknowledgments"></a>
+  <a href="https://arxiv.org/abs/2603.12247">
+    <img src="https://img.shields.io/badge/FIRM-Paper%20Arxiv-B31B1B?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="FIRM Paper Arxiv">
+  </a>
+  <img src="https://img.shields.io/badge/FIRM--Video-Paper%20Coming%20Soon-8A8A8A?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="FIRM Video Paper Coming Soon">
+  <a href="https://firm-reward.github.io/">
+    <img src="https://img.shields.io/badge/Project-Page-1F6FEB?style=for-the-badge&logo=bookstack&logoColor=white" alt="Project Page">
+  </a>
+  <br>
+  <a href="https://huggingface.co/collections/VisionXLab/firm-reward">
+    <img src="https://img.shields.io/badge/Model-HuggingFace-FF9D00?style=for-the-badge&logo=huggingface&logoColor=white" alt="Models on Hugging Face">
+  </a>
+  <a href="https://huggingface.co/collections/VisionXLab/firm-reward">
+    <img src="https://img.shields.io/badge/Dataset-HuggingFace-FF9D00?style=for-the-badge&logo=huggingface&logoColor=white" alt="Datasets on Hugging Face">
+  </a>
 </p>
 
 
-</p>
-
 <p align="center">
-  <strong>Trust Your Critic: Robust Reward Modeling and Reinforcement Learning for Faithful Image Editing and Generation</strong>
+  <strong>[Image Generation & Edit] Trust Your Critic: Robust Reward Modeling and Reinforcement Learning for Faithful Image Editing and Generation</strong>
+  <br>
+  <strong>[Video Generation] FIRM-Video: Check Before You Score for Reliable Text-to-Video Reward Modeling</strong>
 </p>
 
 
 ## Why This Project
 
-- **Critics are the bottleneck.** FIRM is built around the idea that RL for visual generation only works when the reward model is faithful, stable, and hard to hack.
-- **Two task-specific data pipelines.** `FIRM-Edit` uses a difference-first scoring pipeline, while `FIRM-Gen` uses a plan-then-score pipeline to reduce MLLM hallucinations.
-- **One benchmark for both sides.** `FIRM-Bench` provides a human-annotated test bed for editing and generation critics.
-- **RL reward shaping that actually holds up.** `CME` and `QMA` are designed to prevent the shortcut behavior that appears when rewards are naively combined.
+- **Critics are the bottleneck.** The FIRM series is built around a simple belief: RL for visual generation only works when the reward model is faithful, stable, and hard to hack.
+- **Three task-specific data pipelines.** `FIRM-Edit` uses a difference-first scoring pipeline, `FIRM-Gen` uses a plan-then-score pipeline to reduce MLLM hallucinations, and `FIRM-Video` uses a check-before-score pipeline to ground video scores in verified evidence.
+- **Benchmarks for critic reliability.** `FIRM-Bench` provides human-annotated evaluation for editing and generation critics, while `FIRM-Video-Bench` extends this evaluation to video reward models.
+- **Reward shaping that actually holds up.** `CME` and `QMA` are designed to prevent the shortcut behavior that appears when rewards are naively combined.
+
 
 ## FIRM At A Glance
 
-| Component | 
-| --- |
-| `FIRM-Edit-370K` |
-| `FIRM-Gen-293K` |
-| `FIRM-Edit-8B` / `FIRM-Gen-8B` | 
-| `FIRM-Bench` |
-| `FIRM-Qwen-Edit` / `FIRM-SD-3.5` |
+| Track | Component |
+| --- | --- |
+| Image Editing | `FIRM-Edit-370K`, `FIRM-Edit-8B`, `FIRM-Qwen-Edit` |
+| Image Generation | `FIRM-Gen-293K`, `FIRM-Gen-8B`, `FIRM-SD-3.5` |
+| Video Generation | `FIRM-Video-90K`, `FIRM-Video-8B`, `FIRM-Video-Bench` |
+| Benchmarking | `FIRM-Bench`, `FIRM-Video-Bench` |
+
 
 ## Repository Layout
 
 ```text
 TrustYourCritic/
-├── generation/   # GenerationRL training and reward serving
-└── editing/      # EditRL training, reward serving, reproduction scripts
+├── image_generation/   # Image Generation RL training and reward serving
+└── image_editing/      # Image Edit RL training, reward serving, reproduction scripts
+└── video_generarion/        # Reserved for our planned Video Generation RL code release — stay tuned
 ```
 
 ## Important Notes
@@ -49,7 +61,7 @@ TrustYourCritic/
 
 ## Quick Start
 
-### 1) GenerationRL
+### 1) Image Generation RL
 
 ```bash
 cd generation
@@ -80,7 +92,7 @@ python generation/flow_grpo/reward_model_server.py
 bash generation/scripts/train_sd35_sharegpt_qwenvl.sh
 ```
 
-### 2) EditRL
+### 2) Image Edit RL
 
 ```bash
 cd editing
@@ -108,9 +120,13 @@ python editing/reward_server/reward_server_qwen3_vl_8b_sft.py
 bash editing/examples/train_qwen_image_edit.sh
 ```
 
+### 3) Video Generation RL
+
+Coming soon.
+
 ## Data Perparation
 
-### GenerationRL
+### Image Generation RL
 
 Expected JSON file like:
 
@@ -120,7 +136,7 @@ Expected JSON file like:
 ]
 ```
 
-### EditRL
+### Image Edit RL
 
 Expected dataset layout:
 
@@ -137,16 +153,34 @@ Each JSONL line:
 {"prompt": "make the sky sunset orange", "image": "images/example.jpg", "requirement": "preserve identity"}
 ```
 
+### Video Generation RL
 
-
-
+Coming soon.
 
 ## Evaluation
 
-The code and data for **FIRM-Bench** are hosted on [Hugging Face](https://huggingface.co/datasets/zpy777/FIRM-Bench).
+The code and data for **FIRM-Bench&FIRM-Bench-Video** are hosted on [Hugging Face](https://huggingface.co/collections/VisionXLab/firm-reward).
 
-We provide inference and evaluation scripts for **FIRM-Bench**. We recommend deploying the model with vLLM for inference.
+We provide inference and evaluation scripts for **FIRM-Bench&FIRM-Bench-Video**. We recommend deploying the model with vLLM for inference.
 
+
+### FIRM-Bench-Gen
+
+#### Inference
+```python
+python FIRM-Bench-Gen/vllm_infer.py \
+  --input FIRM-Bench-Gen/bench_v1.jsonl \
+  --output FIRM-Bench-Gen/result/xxx.jsonl \
+  --image-root FIRM-Bench-Gen/ \
+  --api-url xxxxx
+```
+
+#### MAE Calculation
+```python
+python FIRM-Bench-Gen/gen_mae.py \
+  --gt FIRM-Bench-Gen/result/human_bench_v1.jsonl \
+  --pred FIRM-Bench-Gen/result/xxx.jsonl
+```
 
 ### FIRM-Bench-Edit
 
@@ -166,22 +200,21 @@ python FIRM-Bench-Edit/edit_mae.py \
   --pred FIRM-Bench-Edit/result/xxx.jsonl
 ```
 
-### FIRM-Bench-Gen
+### FIRM-Bench-Video
 
 #### Inference
-```python
-python FIRM-Bench-Gen/vllm_infer.py \
-  --input FIRM-Bench-Gen/bench_v1.jsonl \
-  --output FIRM-Bench-Gen/result/xxx.jsonl \
-  --image-root FIRM-Bench-Gen/ \
-  --api-url xxxxx
+```bash
+bash scripts/infer.sh all 32 qwen3vl8b \
+  data/firm-video-bench.json \
+  http://127.0.0.1:8000/v1 \
+  Qwen3-VL-8B-Instruct
 ```
 
-#### MAE Calculation
+#### Metric Calculation
 ```python
-python FIRM-Bench-Gen/gen_mae.py \
-  --gt FIRM-Bench-Gen/result/human_bench_v1.jsonl \
-  --pred FIRM-Bench-Gen/result/xxx.jsonl
+python scripts/metric.py \
+  --gt_file data/firm-video-bench.json \
+  --results_dir results
 ```
 
 ## Acknowledgements
