@@ -52,7 +52,7 @@
 TrustYourCritic/
 ├── generation/   # Image Generation RL training and reward serving
 └── editing/      # Image Edit RL training, reward serving, reproduction scripts
-└── video_generarion/        # Reserved for our planned Video Generation RL code release — stay tuned
+└── video_generarion/   # Reserved for our planned Video Generation RL code release — stay tuned
 ```
 
 ## Important Notes
