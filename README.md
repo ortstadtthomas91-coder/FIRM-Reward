@@ -50,8 +50,8 @@
 
 ```text
 TrustYourCritic/
-├── image_generation/   # Image Generation RL training and reward serving
-└── image_editing/      # Image Edit RL training, reward serving, reproduction scripts
+├── generation/   # Image Generation RL training and reward serving
+└── editing/      # Image Edit RL training, reward serving, reproduction scripts
 └── video_generarion/        # Reserved for our planned Video Generation RL code release — stay tuned
 ```
 
