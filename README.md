@@ -4,13 +4,14 @@
 
 
 <p align="center">
+  <a href="https://firm-reward.github.io/">
+    <img src="https://img.shields.io/badge/Project-Page-1F6FEB?style=for-the-badge&logo=bookstack&logoColor=white" alt="Project Page">
+  </a>
+  <br>
   <a href="https://arxiv.org/abs/2603.12247">
     <img src="https://img.shields.io/badge/FIRM-Paper%20Arxiv-B31B1B?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="FIRM Paper Arxiv">
   </a>
   <img src="https://img.shields.io/badge/FIRM--Video-Paper%20Coming%20Soon-8A8A8A?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="FIRM Video Paper Coming Soon">
-  <a href="https://firm-reward.github.io/">
-    <img src="https://img.shields.io/badge/Project-Page-1F6FEB?style=for-the-badge&logo=bookstack&logoColor=white" alt="Project Page">
-  </a>
   <br>
   <a href="https://huggingface.co/collections/VisionXLab/firm-reward">
     <img src="https://img.shields.io/badge/Model-HuggingFace-FF9D00?style=for-the-badge&logo=huggingface&logoColor=white" alt="Models on Hugging Face">
