@@ -12,7 +12,7 @@
     <img src="https://img.shields.io/badge/FIRM-Paper%20Arxiv-B31B1B?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="FIRM Paper Arxiv">
   </a>
   <a href="https://arxiv.org/pdf/2608.21839">
-    <img src="https://img.shields.io/badge/FIRM-Video-Paper%20Arxiv-B31B1B?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="FIRM-Video Paper Arxiv">
+    <img src="https://img.shields.io/badge/FIRM--Video-Paper%20Arxiv-B31B1B?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="FIRM-Video Paper Arxiv">
   </a>
   <br>
   <a href="https://huggingface.co/collections/VisionXLab/firm-reward">
