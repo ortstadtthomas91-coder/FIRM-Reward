@@ -226,4 +226,30 @@ This repository was shaped by several open-source projects that pushed RL for im
 
 - [flow-grpo](https://github.com/yifan123/flow_grpo) 
 - [DiffusionNFT](https://github.com/NVlabs/DiffusionNFT) 
-- [Edit-R1](https://github.com/PKU-YuanGroup/Edit-R1) 
+- [Edit-R1](https://github.com/PKU-YuanGroup/Edit-R1)
+
+## Citation
+
+If you find this project, models, datasets, or benchmarks useful in your research, please cite the corresponding papers:
+
+```bibtex
+@misc{zhao2026trustcriticrobustreward,
+  title         = {Trust Your Critic: Robust Reward Modeling and Reinforcement Learning for Faithful Image Editing and Generation},
+  author        = {Xiangyu Zhao and Peiyuan Zhang and Junming Lin and Tianhao Liang and Yuchen Duan and Shengyuan Ding and Changyao Tian and Yuhang Zang and Junchi Yan and Xue Yang},
+  year          = {2026},
+  eprint        = {2603.12247},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2603.12247}
+}
+
+@misc{zhang2026firmvideocheckscorereliable,
+  title         = {FIRM-Video: Check Before You Score for Reliable Text-to-Video Reward Modeling},
+  author        = {Peiyuan Zhang and Xiangyu Zhao and Hongbo Liu and Xiaoxing Hu and Mingxin Liu and Shuran Ma and Yunhang Shen and Jian Hu and Haihan Gao and Haoyu Cao and Xue Yang},
+  year          = {2026},
+  eprint        = {2608.21839},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2608.21839}
+}
+```
