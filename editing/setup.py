@@ -6,11 +6,11 @@ setup(
     packages=find_packages(),
     python_requires=">=3.10",
     install_requires=[
-        "torch==2.6.0",
+        "torch==2.13.0",
         "torchvision==0.21.0",
-        "transformers==4.40.0",
+        "transformers==5.5.0",
         "accelerate==1.4.0",
-        "diffusers==0.33.1", 
+        "diffusers==0.38.0", 
         
         "numpy==1.26.4",
         "pandas==2.2.3",
@@ -20,7 +20,7 @@ setup(
         
         "albumentations==1.4.10",  
         "opencv-python==4.11.0.86",
-        "pillow==10.4.0",
+        "pillow==12.3.0",
         
         "tqdm==4.67.1",
         "wandb==0.18.7",
@@ -32,7 +32,7 @@ setup(
         "peft==0.10.0",       
         "bitsandbytes==0.45.3",
         
-        "aiohttp==3.11.13",
+        "aiohttp==3.14.3",
         "fastapi==0.115.11", 
         "uvicorn==0.34.0",
         
